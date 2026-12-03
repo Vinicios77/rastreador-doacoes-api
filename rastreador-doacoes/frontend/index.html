@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rastreador de Repasses e Doações em Tempo Real</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <div>
+        <h1>Rastreador de Repasses e Doações</h1>
+        <p>Gestão logística de excedentes e coletas em tempo real</p>
+      </div>
+
+      <section class="resumo-painel" aria-label="Resumo operacional">
+        <div class="stat-box disponivel">
+          <span class="stat-numero" id="count-disponivel">0</span>
+          <span class="stat-label">Disponíveis</span>
+        </div>
+        <div class="stat-box reservado">
+          <span class="stat-numero" id="count-reservado">0</span>
+          <span class="stat-label">Reservados</span>
+        </div>
+        <div class="stat-box coletado">
+          <span class="stat-numero" id="count-coletado">0</span>
+          <span class="stat-label">Coletados</span>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main class="container layout-principal">
+    <!-- Seção do Formulário (Criação via POST e Edição via PUT) -->
+    <section class="painel-formulario" aria-labelledby="titulo-form">
+      <h2 id="titulo-form">Cadastrar Novo Lote</h2>
+
+      <!-- Alerta dinâmico para respostas HTTP (201, 400, 404, 409) -->
+      <div id="feedback-http" class="feedback oculto" role="alert" aria-live="polite"></div>
+
+      <form id="form-lote" novalidate>
+        <input type="hidden" id="lote-id">
+
+        <div class="campo">
+          <label for="item">Item / Alimento *</label>
+          <input type="text" id="item" name="item" placeholder="Ex: Caixas de Hortifrúti" required>
+        </div>
+
+        <div class="campo">
+          <label for="quantidade">Quantidade / Peso *</label>
+          <input type="text" id="quantidade" name="quantidade" placeholder="Ex: 12 kg ou 30 unidades" required>
+        </div>
+
+        <div class="campo">
+          <label for="doador">Estabelecimento Doador *</label>
+          <input type="text" id="doador" name="doador" placeholder="Ex: Padaria Central" required>
+        </div>
+
+        <div class="campo">
+          <label for="horarioLimite">Horário Limite para Retirada *</label>
+          <input type="time" id="horarioLimite" name="horarioLimite" required>
+        </div>
+
+        <div class="campo oculto" id="grupo-status-edicao">
+          <label for="status-edicao">Status do Lote</label>
+          <select id="status-edicao" name="status">
+            <option value="disponivel">Disponível</option>
+            <option value="reservado">Reservado</option>
+            <option value="coletado">Coletado</option>
+          </select>
+        </div>
+
+        <div class="acoes-form">
+          <button type="submit" class="btn btn-primario" id="btn-salvar">Registrar Lote</button>
+          <button type="button" class="btn btn-secundario oculto" id="btn-cancelar-edicao">Cancelar Edição</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Seção de Listagem e Filtros (GET, PATCH e DELETE) -->
+    <section class="painel-listagem" aria-labelledby="titulo-lista">
+      <div class="cabecalho-lista">
+        <h2 id="titulo-lista">Lotes Monitorados</h2>
+
+        <div class="controles-filtro">
+          <input
+            type="search"
+            id="input-busca"
+            placeholder="Buscar item ou doador..."
+            aria-label="Buscar lote por item ou doador"
+          >
+
+          <nav class="filtros-status" aria-label="Filtrar por status">
+            <button type="button" class="btn-filtro ativo" data-status="">Todos</button>
+            <button type="button" class="btn-filtro" data-status="disponivel">Disponíveis</button>
+            <button type="button" class="btn-filtro" data-status="reservado">Reservados</button>
+            <button type="button" class="btn-filtro" data-status="coletado">Coletados</button>
+          </nav>
+        </div>
+      </div>
+
+      <div id="lista-lotes" class="grid-lotes">
+        <!-- Os elementos <article> serão injetados dinamicamente via JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>Aplicação Cliente-Servidor • API REST Node.js/Express + Fetch API</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
